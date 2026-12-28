@@ -1,0 +1,106 @@
+{
+  "project": "MEGA CITY",
+  "milestone": 3,
+  "version": "0.3.0",
+  "rendering": {
+    "engine": "Three.js WebGL2",
+    "colorSpace": "SRGBColorSpace",
+    "toneMapping": "ACESFilmicToneMapping",
+    "toneMappingExposure": 0.96,
+    "sky": "Procedural Rayleigh/Mie gradient dome with drifting FBM cumulus clouds",
+    "lighting": "Key DirectionalLight + HemisphereLight + Cool Rim DirectionalLight (soft PCF shadows)",
+    "environmentMap": "Poly Haven CC0 german_town_street_1k.hdr (PMREM) with RoomEnvironment instant boot fallback",
+    "optimization": ["InstancedMesh", "THREE.LOD", "Chunk Streaming (40m, 380m x 380m city)", "Frustum Culling", "Draco Decoding", "Software-GL Adaptive Scaling"]
+  },
+  "assets": {
+    "pipeline": "src/game/world/assetPipeline.ts",
+    "models": [
+      {
+        "id": "player_craftsperson",
+        "category": "characters",
+        "status": "vroid_cc0_anime_glb_with_fallback",
+        "module": "src/game/player/glbCharacter.ts",
+        "asset": "public/assets/models/anime_hero.glb",
+        "animations": "public/assets/models/anime_anims.json",
+        "source": "Pixiv VRoid Studio CC0 sample (HairSample_Male) + Mixamo locomotion clips from Three.js official examples (MIT)",
+        "notes": "Texture-optimized CC0 anime male protagonist GLB (17.6MB -> 4.2MB) with retargeted crossfaded idle/walk/run/agree Mixamo locomotion, matte anime PBR shading, and procedural LatheGeometry fallback."
+      },
+      {
+        "id": "npc_pedestrians",
+        "category": "characters",
+        "status": "vroid_cc0_anime_glb_instanced_cast",
+        "module": "src/game/player/glbCharacter.ts",
+        "asset": "public/assets/models/anime_citizen.glb",
+        "animations": "public/assets/models/anime_anims.json",
+        "source": "Pixiv VRoid Studio CC0 samples (Sendagaya_Shibu & HairSample_Male) + Mixamo locomotion clips (MIT)",
+        "notes": "City pedestrians cloned via SkeletonUtils from shared anime_hero/anime_citizen templates with distinct Tops/Bottoms/Shoes/Hair color tints and distance-gated mixer updates."
+      },
+      {
+        "id": "downtown_skyscrapers",
+        "category": "buildings",
+        "status": "procedural_modular",
+        "module": "src/game/world/assets.ts",
+        "plannedProductionAsset": "assets/models/buildings/financial_towers.glb",
+        "notes": "Cool, warm, and bronze glass curtain-wall towers with double-height stone colonnades, protruding vertical mullion fins, floor cornice belts, sky-garden setback terraces, louvered mechanical penthouses, rooftop helipads, and spire masts."
+      },
+      {
+        "id": "commercial_retail_blocks",
+        "category": "buildings",
+        "status": "procedural_modular",
+        "module": "src/game/world/assets.ts",
+        "plannedProductionAsset": "assets/models/buildings/retail_arcade.glb",
+        "notes": "Granite-base storefronts with mullions, solid jambs, double timber doors, valanced awnings, sign fascias, cross-mullioned upper windows with sills/lintels, downspouts, and rooftop HVAC."
+      },
+      {
+        "id": "artisan_workshop_hq",
+        "category": "buildings",
+        "status": "procedural_modular",
+        "module": "src/game/world/assets.ts",
+        "plannedProductionAsset": "assets/models/buildings/artisan_workshop.glb",
+        "notes": "Sawtooth skylight roof with gutter & exhaust hood, granite plinth, framed roll-up steel bay door, timber cladding, varied lumber rack, and detailed outdoor joinery workbench with vise, caliper, and mallet."
+      },
+      {
+        "id": "civic_plaza_hero_props",
+        "category": "landmarks",
+        "status": "procedural_lathe_composite",
+        "module": "src/game/world/assets.ts",
+        "plannedProductionAsset": "assets/models/landmarks/civic_plaza.glb",
+        "notes": "LatheGeometry multi-tier stone fountain with 8 arched water jets, timber pergolas, granite medallion rings, flower planter boxes, civic wayfinding kiosk, stainless litter bins, and slatted benches with armrests."
+      },
+      {
+        "id": "road_infrastructure_and_trees",
+        "category": "environment",
+        "status": "recursive_branching_lod_with_real_textures",
+        "module": "src/game/world/foliage.ts",
+        "plannedProductionAsset": "assets/models/environment/street_infra.glb",
+        "notes": "InstancedMesh bollards, lane dashes, zebra crosswalks, stop bars, directional arrows, tactile yellow curb ramps, traffic light gantries, street/STOP signs, fluted LED streetlights, and recursive tapered 3D THREE.LOD trees (sakura/oak/golden) with 1K PBR bark maps (Poly Haven/TextureCan), photographic alpha-cutout branch sprays, offscreen-baked 3D billboard impostors, and instanced notched falling sakura petals."
+      },
+      {
+        "id": "city_vehicles",
+        "category": "vehicles",
+        "status": "procedural_composite",
+        "module": "src/game/world/assets.ts",
+        "plannedProductionAsset": "assets/models/vehicles/city_traffic_pack.glb",
+        "notes": "Sedans, SUVs, and delivery vans with clearcoat paint, cabin glass, wing mirrors, bumpers, alloy rims, headlights, taillights, and soft contact shadows."
+      }
+    ],
+    "textures": [
+      { "id": "asphalt", "resolution": "512x512", "maps": ["albedo", "normal (Sobel 3x3)", "roughness"], "source": "procedural CanvasTexture" },
+      { "id": "sidewalk_ashlar", "resolution": "512x512", "maps": ["albedo", "normal (Sobel 3x3)", "ao (uv0)", "roughness"], "source": "procedural CanvasTexture" },
+      { "id": "granite_accent", "resolution": "512x512", "maps": ["albedo", "normal (Sobel 3x3)"], "source": "procedural CanvasTexture" },
+      { "id": "board_concrete", "resolution": "512x512", "maps": ["albedo", "normal (Sobel 3x3)", "ao (uv0)"], "source": "procedural CanvasTexture" },
+      { "id": "curtain_wall_glass", "resolution": "1024x1024", "maps": ["albedo (cool/warm/bronze)", "normal (Sobel 3x3)", "roughness", "metalness"], "source": "procedural CanvasTexture" },
+      { "id": "masonry_brick", "resolution": "512x512", "maps": ["albedo", "normal (Sobel 3x3)", "ao (uv0)"], "source": "procedural CanvasTexture" },
+      { "id": "natural_wood", "resolution": "512x512", "maps": ["albedo", "normal (Sobel 3x3)", "ao (uv0)"], "source": "procedural CanvasTexture" },
+      { "id": "park_grass", "resolution": "512x512", "maps": ["albedo", "normal (Sobel 3x3)"], "source": "procedural CanvasTexture" },
+      { "id": "tree_bark", "resolution": "512x512", "maps": ["albedo", "normal (Sobel 3x3)"], "source": "procedural CanvasTexture" },
+      { "id": "mottled_foliage", "resolution": "512x512", "maps": ["albedo", "normal (Sobel 3x3)"], "source": "procedural CanvasTexture" },
+      { "id": "contact_shadow", "resolution": "128x128", "maps": ["alpha"], "source": "procedural CanvasTexture" }
+    ],
+    "audio": [
+      { "id": "urban_ambience", "source": "procedural Web Audio API", "module": "src/game/audio.ts" },
+      { "id": "footstep_synth", "source": "procedural Web Audio API", "module": "src/game/audio.ts" },
+      { "id": "interaction_chime", "source": "procedural Web Audio API", "module": "src/game/audio.ts" }
+    ]
+  }
+}

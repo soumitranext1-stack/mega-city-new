@@ -1,0 +1,6 @@
+{
+  "name": "Mega City",
+  "description": "An original 3D open-world life simulation and business sandbox built around the Master Craftsman workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
